@@ -1,43 +1,44 @@
 # Folder Albums
 
-A small Nextcloud app that creates Nextcloud Photos albums from existing folders.
+Folder Albums is a small Nextcloud app that creates Nextcloud Photos albums from folders you already use to organize photos and videos.
 
-## MVP features
+## Features
 
-- Scan a chosen root folder.
-- Discover folders containing images or videos.
+- Scan a chosen root folder for media folders.
 - Select one, several, or all discovered folders.
 - Create one Photos album per selected folder using the folder name.
-- Optionally include media from subfolders.
+- Optionally include media from nested subfolders.
 - Update an existing album or skip it.
-- Original files are not moved or modified.
+- Keep original files in place. The app does not move or delete source files.
 
 ## How it works
 
-The app uses Nextcloud's Node API server-side to inspect the signed-in user's filesystem. Album operations use the same DAV model used by the current Nextcloud Photos app:
+Folder discovery uses Nextcloud's server-side Files API (`IRootFolder` and file/folder nodes). Album operations use the Photos DAV endpoints used by Nextcloud Photos itself:
 
 - `MKCOL /remote.php/dav/photos/{uid}/albums/{album}` creates an album.
 - `COPY` from `/remote.php/dav/files/{uid}/...` to the album adds an existing file.
 
-The app deliberately does not write directly to Photos database tables.
+The app does not write directly to Photos database tables.
 
-## Install for testing
+## Compatibility
 
-Copy the `folderalbums` directory into your Nextcloud `custom_apps` directory, then enable it:
+Initial compatibility target: Nextcloud 31 through 34.
+
+The Photos app must be installed and enabled because Folder Albums creates albums in Nextcloud Photos.
+
+## Development install
+
+For a self-hosted development instance, place this repository in a writable Nextcloud app directory under the folder name `folderalbums`, then enable it:
 
 ```bash
 sudo -u www-data php occ app:enable folderalbums
 ```
 
-For a managed hosting environment where shell access is unavailable, package/signing and app-store installation should be used instead.
+Managed Nextcloud providers may only allow installation through the Nextcloud App Store.
 
-## Compatibility target
+## Known MVP limitation
 
-Initial target: Nextcloud 31 through 35. It should be validated against the exact server and Photos versions before publishing.
-
-## Important MVP limitation
-
-This first version assumes folder names are acceptable unique album names. If two selected folders have the same final folder name, they target the same album. A later version should provide collision handling such as full-path naming or an editable album name preview.
+Album names currently use the final folder name. Two selected folders with the same final name therefore target the same album. Collision handling and editable album names are planned for a later release.
 
 ## License
 
