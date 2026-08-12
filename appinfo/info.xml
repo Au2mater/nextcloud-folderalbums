@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+  <id>folderalbums</id>
+  <name>Folder Albums</name>
+  <summary>Create Nextcloud Photos albums from existing folders</summary>
+  <description>Choose one or more folders and create matching Photos albums without moving or duplicating the original files.</description>
+  <version>0.1.0</version>
+  <licence>agpl</licence>
+  <author>Ahmad Kuhlmann Balkiss</author>
+  <namespace>FolderAlbums</namespace>
+  <category>photos</category>
+  <category>tools</category>
+  <dependencies>
+    <nextcloud min-version="31" max-version="35" />
+  </dependencies>
+  <navigation>
+    <name>Folder Albums</name>
+    <route>folderalbums.page.index</route>
+    <order>25</order>
+  </navigation>
+</info>
